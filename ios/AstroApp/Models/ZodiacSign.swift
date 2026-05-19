@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 // MARK: - ZodiacSign Model
 
@@ -215,6 +216,30 @@ extension ZodiacSign {
             description: "双鱼座富有艺术气质，感情细腻，直觉敏锐。他们善解人意，富有同情心，想象力丰富。"
         )
     ]
+
+    // MARK: - Computed Visual Properties
+
+    var elementColor: Color {
+        switch element {
+        case "火": return Color(hex: "#FF6B4A")
+        case "土": return Color(hex: "#C8A96A")
+        case "风": return Color(hex: "#7EC8E3")
+        case "水": return Color(hex: "#5B8DD9")
+        default:   return Color(hex: "#7B2D8B")
+        }
+    }
+
+    var elementEmoji: String {
+        switch element {
+        case "火": return "🔥"
+        case "土": return "🌍"
+        case "风": return "💨"
+        case "水": return "💧"
+        default:   return "✨"
+        }
+    }
+
+    // MARK: - From Date
 
     static func fromDate(_ date: Date) -> ZodiacSign? {
         let calendar = Calendar.current
