@@ -252,8 +252,6 @@ func parseFortuneResponse(text string) (string, string, string) {
 
 // generateMockFortune creates a mock fortune when no API key is available
 func generateMockFortune(zodiac models.ZodiacSign, aspect, question string) (string, string, string) {
-	aspectChinese := getAspectChinese(aspect)
-
 	fortunes := map[string]map[string]string{
 		"love": {
 			"aries":       "火星的炽热能量在爱情领域熊熊燃烧，你的热情如同初升的太阳，无法被忽视。月圆之时，命中注定的缘分将在不经意间降临。敞开你的心扉，爱的光芒正向你奔涌而来。宇宙已将两颗心的频率调至同一轨道，相遇只是时间问题。",
